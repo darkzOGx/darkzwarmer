@@ -1,0 +1,33 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node (webhook/)
+node_modules/
+
+# secrets — NEVER commit
+.env
+.env.*
+!.env.example
+catchall_credentials.yaml
+mailbox_passwords.yaml
+
+# live runtime data
+warmup.db
+warmup.db-wal
+warmup.db-shm
+warmup.pid
+
+# logs (may contain recipient addresses)
+*.log
+*.log.*
+service.stdout.log
+service.stderr.log
+startup.log
+startup.stderr.log
+
+# vendored binary (downloaded by install_service_nssm.ps1)
+tools/nssm.exe
+
+# generated at install time by tools/install.ps1
+tools/task.generated.xml

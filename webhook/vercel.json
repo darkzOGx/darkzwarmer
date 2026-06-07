@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/resend-inbound.ts": { "runtime": "@vercel/node@5.8.2" }
+  }
+}

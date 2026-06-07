@@ -1,0 +1,43 @@
+{
+  "object": "email",
+  "id": "<redacted-resend-id>",
+  "to": [
+    "pipeline-probe-1779075197@example-e.com"
+  ],
+  "from": "aria.moore@example-b.com",
+  "created_at": "2026-05-18 03:33:21.927025+00",
+  "subject": "RESEND PIPELINE PROBE v2 (safe to ignore)",
+  "message_id": "<177907519712.34020.8760997823897871468@example-a.com>",
+  "bcc": [],
+  "cc": [],
+  "reply_to": [],
+  "html": null,
+  "text": "Probe v2 to a bids.* receiving subdomain. Safe to ignore.\n",
+  "headers": {
+    "return-path": "bounce.9phepxujp5cjql5=f0cae65v349q=ybwlgc1wi4ract@em1129787.example-b.com",
+    "received": "<redacted>",
+    "x-ses-spam-verdict": "PASS",
+    "x-ses-virus-verdict": "PASS",
+    "received-spf": "pass (spfCheck: domain of em1129787.example-b.com designates 158.120.82.59 as permitted sender) client-ip=158.120.82.59; envelope-from=bounce.9phepxujp5cjql5=f0cae65v349q=ybwlgc1wi4ract@em1129787.example-b.com; helo=a4i571.example-smtp.com;",
+    "authentication-results": "<redacted>",
+    "x-ses-receipt": "<redacted>",
+    "x-ses-dkim-signature": "<redacted>",
+    "dkim-signature": "<redacted>",
+    "from": "\"Aria\" <aria.moore@example-b.com>",
+    "to": "pipeline-probe-1779075197@example-e.com",
+    "subject": "RESEND PIPELINE PROBE v2 (safe to ignore)",
+    "message-id": "<177907519712.34020.8760997823897871468@example-a.com>",
+    "content-type": "text/plain",
+    "content-transfer-encoding": "7bit",
+    "mime-version": "1.0",
+    "date": "\"2026-05-18T03:33:18.000Z\"",
+    "x-report-abuse": "Please forward a copy of this message, including all headers, to <abuse-report@example-smtp.com>",
+    "feedback-id": "1129787m:1129787a6yLd09:1129787sK8_VBZPw7",
+    "x-smtpcorp-track": "cyZLfKOjfgda.L81OAiZ0Hv7N.i1pe4wIQjXY"
+  },
+  "raw": {
+    "download_url": "<redacted-presigned-url>",
+    "expires_at": "<redacted>"
+  },
+  "attachments": []
+}

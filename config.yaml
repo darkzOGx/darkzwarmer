@@ -1,0 +1,85 @@
+# darkzwarmer configuration
+#
+# Add one entry per domain you want to warm up. Each domain needs a way to
+# RECEIVE mail so the network can auto-reply to itself. Two receiving modes
+# are supported (mix freely):
+#
+#   1. IMAP   — the domain has a real mailbox host (Namecheap Private Email,
+#               Google Workspace, Zoho, Fastmail, IONOS, ...). Point a catch-all
+#               at one mailbox and give its IMAP host/port here; the password
+#               goes in catchall_credentials.yaml (gitignored).
+#
+#   2. resend — inbound is delivered by Resend's `email.received` webhook into
+#               an Upstash queue, drained locally. No mailbox host required.
+#               Set `source: resend` and omit imap_host/imap_port.
+#
+# Outbound is provider-agnostic SMTP (see the `smtp:` block) — Amazon SES,
+# SMTP.com, Postmark, Mailgun, SendGrid, Brevo, etc. all work.
+
+domains:
+  # --- Option A: mailbox host + IMAP catch-all ---
+  - name: example-a.com
+    imap_host: imap.example-host.com
+    imap_port: 993
+
+  - name: example-b.com
+    imap_host: imap.example-host.com
+    imap_port: 993
+
+  - name: example-c.com
+    imap_host: imap.example-host.com
+    imap_port: 993
+
+  # --- Option B: Resend inbound (no mailbox host) ---
+  # Verify the domain in Resend, point its MX at Resend, and deploy webhook/.
+  - name: example-d.com
+    source: resend
+  - name: example-e.com
+    source: resend
+
+# Outbound SMTP transport. tls_mode: starttls | ssl | plain.
+# Credentials come from the environment: SMTP_USERNAME / SMTP_PASSWORD (.env).
+smtp:
+  host: smtp.your-provider.example
+  port: 587
+  tls_mode: starttls
+
+warmup:
+  inboxes_per_domain: 5
+  send_window_start_hour: 7           # local time, 24h
+  send_window_end_hour: 19
+  min_send_delay_seconds: 120         # 2 min between consecutive sends per inbox
+  max_send_delay_seconds: 480         # 8 min
+  reply_min_delay_minutes: 30
+  reply_max_delay_minutes: 240        # 4 h
+  imap_poll_interval_minutes: 15
+  steady_state_emails_per_day: 35     # per-inbox volume after the 28-day ramp
+
+  # Optional hard ceiling on per-inbox daily sends, applied on top of the ramp.
+  # Useful to keep total fleet volume (sends + auto-replies) under your SMTP
+  # provider's plan limit. Rough monthly volume:
+  #   msgs/mo ≈ inboxes × cap × 2 (reply doubling) × 30.4
+  # null = uncapped (follow the full ramp to steady_state).
+  max_sends_per_inbox_per_day: null
+
+# Optional: automated fleet expansion. Each cohort's domains grow from
+# base_per_domain to max_per_domain inboxes, +step_per_domain every
+# interval_days starting at anchor_date. New inboxes always enter at Day 1;
+# existing inboxes are never disturbed. Idempotent + restart/catch-up safe.
+# Remove this block entirely if you just want a fixed fleet.
+wave_cohorts:
+  - name: core
+    domains: [example-a.com, example-b.com, example-c.com]
+    base_per_domain: 5
+    anchor_date: 2026-01-01
+    interval_days: 14
+    step_per_domain: 5
+    max_per_domain: 10
+    # maintenance_cap: 6   # once warm, cap these domains here to free volume
+  - name: resend-pilot
+    domains: [example-d.com, example-e.com]
+    base_per_domain: 0
+    anchor_date: 2026-01-01
+    interval_days: 14
+    step_per_domain: 3
+    max_per_domain: 3

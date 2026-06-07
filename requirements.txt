@@ -1,0 +1,8 @@
+APScheduler>=3.10.4
+PyYAML>=6.0.1
+python-dateutil>=2.8.2
+python-dotenv>=1.0.0
+
+# Optional — only needed if you add an `aws:` block to config.yaml and want
+# setup.py to report Amazon SES domain-verification status:
+#   boto3>=1.34.0
