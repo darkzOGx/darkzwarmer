@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>darkzwarmer</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="scrim" data-action="menu"></div>
+    <aside id="sidebar" aria-label="Workspace">
+      <a class="brand" href="#overview"><img alt="" src="/mark.svg" width="31" height="35" />darkzwarmer</a>
+      <nav aria-label="Main"></nav>
+      <div class="landscape"></div>
+      <div id="workspace"></div>
+    </aside>
+    <div id="shell">
+      <header id="toolbar"></header>
+      <main id="main" tabindex="-1"><div role="status" class="placeholder">Reading workspace…</div></main>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status"></div>
+    <noscript
+      >Enable JavaScript to explore the dashboard, or use python status.py with an initialized
+      database.</noscript
+    >
+  </body>
+</html>

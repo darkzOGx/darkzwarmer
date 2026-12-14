@@ -1,6 +1,8 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+.ruff_cache/
+.venv/
 
 # Node (webhook/)
 node_modules/
@@ -17,6 +19,7 @@ warmup.db
 warmup.db-wal
 warmup.db-shm
 warmup.pid
+darkzwarmer-*.csv
 
 # logs (may contain recipient addresses)
 *.log

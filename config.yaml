@@ -53,13 +53,11 @@ warmup:
   reply_min_delay_minutes: 30
   reply_max_delay_minutes: 240        # 4 h
   imap_poll_interval_minutes: 15
-  steady_state_emails_per_day: 35     # per-inbox volume after the 28-day ramp
+  steady_state_emails_per_day: 35     # legacy field, currently ignored by the planner
 
-  # Optional hard ceiling on per-inbox daily sends, applied on top of the ramp.
-  # Useful to keep total fleet volume (sends + auto-replies) under your SMTP
-  # provider's plan limit. Rough monthly volume:
-  #   msgs/mo ≈ inboxes × cap × 2 (reply doubling) × 30.4
-  # null = uncapped (follow the full ramp to steady_state).
+  # Daily limit for original sends. Replies count separately.
+  # With null the planner uses 18 unless a cohort overrides it.
+  # The sender also checks any explicit global limit at send time.
   max_sends_per_inbox_per_day: null
 
 # Optional: automated fleet expansion. Each cohort's domains grow from
@@ -75,7 +73,7 @@ wave_cohorts:
     interval_days: 14
     step_per_domain: 5
     max_per_domain: 10
-    # maintenance_cap: 6   # once warm, cap these domains here to free volume
+    # maintenance_cap: 6   # planner override from day one
   - name: resend-pilot
     domains: [example-d.com, example-e.com]
     base_per_domain: 0
